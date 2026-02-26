@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Payment Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./images/logo_name.ico" type="image/x-icon">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1> <i class="fa-brands fa-amazon-pay display-6"
+                    style="font-size: 100px; margin: 0 10px;font-size: 50px;"></i></h1>
+        <button class="logout-btn">Logout</button>
+    </header>
+
+   <section class="table-section">
+    <h2>Payment Requests</h2>
+<!-- Popup Modal -->
+<div id="popupModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 id="popupMessage"></h3>
+    </div>
+</div>
+    <div class="table-wrapper">
+        <table id="paymentTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>UPI ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr><td>1</td><td>Mark</td><td>2-2-26</td><td>₹540</td><td>ganesh@paytm</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>2</td><td>Jacob</td><td>2-2-26</td><td>₹1,200</td><td>mahes@sbi</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>4</td><td>naresh</td><td>2-2-26</td><td>₹890</td><td>naresh@navi</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>5</td><td>manu</td><td>2-2-26</td><td>₹450</td><td>manu@sbi</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>6</td><td>dinesh</td><td>2-2-26</td><td>₹2,300</td><td>dinesh@sbi</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>7</td><td>nuresh</td><td>2-2-26</td><td>₹760</td><td>nuresh@amz</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>8</td><td>junk</td><td>2-2-26</td><td>₹1,050</td><td>junk@sbi</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>9</td><td>bondada</td><td>2-2-26</td><td>₹670</td><td>bondasa@navii</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>10</td><td>nukesh</td><td>2-2-26</td><td>₹980</td><td>nukesh@paytm</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>11</td><td>Nilakanta</td><td>2-2-26</td><td>₹1,500</td><td>nill@ptyes</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>12</td><td>harish</td><td>2-2-26</td><td>₹2,000</td><td>hdfc@hdfc</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>13</td><td>mani</td><td>2-2-26</td><td>₹350</td><td>mani@free</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>14</td><td>vinod</td><td>2-2-26</td><td>₹1,250</td><td>vinod@yes</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>15</td><td>sai</td><td>2-2-26</td><td>₹430</td><td>sai@yes</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+                <tr><td>16</td><td>deepu</td><td>2-2-26</td><td>₹890</td><td>deepu@yes</td>
+                    <td><button class="approve-btn">Success</button><button class="reject-btn">Fail</button></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</section>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const table = document.getElementById("paymentTable");
+    const modal = document.getElementById("popupModal");
+    const popupMessage = document.getElementById("popupMessage");
+    const closeBtn = document.querySelector(".close-btn");
+
+    table.addEventListener("click", function (event) {
+
+        const target = event.target;
+
+        if (target.classList.contains("approve-btn") || 
+            target.classList.contains("reject-btn")) {
+
+            const row = target.closest("tr");
+            const amount = row.children[3].innerText;
+
+            modal.style.display = "flex";
+
+            if (target.classList.contains("approve-btn")) {
+                popupMessage.innerText = amount + " amount sent successfully";
+                popupMessage.className = "success-popup";
+            } else {
+                popupMessage.innerText = amount + " amount failed to send";
+                popupMessage.className = "fail-popup";
+            }
+        }
+    });
+
+    closeBtn.onclick = function () {
+        modal.style.display = "none";
+    };
+
+    window.onclick = function (event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+
+});
+</script>
+ <script src="https://kit.fontawesome.com/c9da39f166.js" crossorigin="anonymous"></script>
+</body>
+</html>
